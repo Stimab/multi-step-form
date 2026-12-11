@@ -37,3 +37,11 @@
   --color-blue-50: hsl(231, 100%, 99%);
   --color-white: hsl(0, 100%, 100%);
 }
+
+.navNum {
+  @apply text-white border h-8 w-8 rounded-[50%] text-center pt-[0.16rem] font-medium text-[15px];
+}
+
+.activeNavNum {
+  @apply bg-blue-300 text-blue-950 h-8 w-8 rounded-[50%] text-center pt-[0.16rem] font-medium text-[15px] font-[Ubuntu];
+}
