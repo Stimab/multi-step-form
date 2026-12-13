@@ -1,3 +1,4 @@
+import Contents from "./Contents";
 import NavBar from "./NavBar";
 
 export default function Container() {
@@ -5,6 +6,9 @@ export default function Container() {
     <div>
       <div>
         <NavBar />
+      </div>
+      <div>
+        <Contents />
       </div>
     </div>
   );
