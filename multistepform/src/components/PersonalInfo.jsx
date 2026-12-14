@@ -6,7 +6,7 @@ export default function PersonalInfo() {
   const [phone, setPhone] = useState("");
   return (
     <div>
-      <div className="heading">Personal Info</div>
+      <div className="heading">Personal info</div>
 
       <p className="heading-p">
         Please provide your name, email address and phone number
@@ -21,6 +21,7 @@ export default function PersonalInfo() {
             type="text"
             placeholder="e.g. Shoga Oluwaseye"
             className="form-input"
+            required
           />
         </span>
 
@@ -32,6 +33,7 @@ export default function PersonalInfo() {
             type="text"
             placeholder="e.g. shogaoluwaseye@gmail.com"
             className="form-input"
+            required
           />
         </span>
 
@@ -43,6 +45,7 @@ export default function PersonalInfo() {
             type="text"
             placeholder="e.g. +234 9154 607 329"
             className="form-input"
+            required
           />
         </span>
       </form>

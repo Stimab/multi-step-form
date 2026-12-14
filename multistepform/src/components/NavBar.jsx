@@ -7,7 +7,7 @@ export default function NavBar() {
         <NavBackground />
       </div>
 
-      <div className="absolute top-9 right-25 flex gap-4">
+      <div className="absolute top-9 left-1/2 -translate-x-1/2 flex gap-4">
         <span className="activeNavNum">1</span>
         <span className="navNum">2</span>
         <span className="navNum">3</span>
