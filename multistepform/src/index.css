@@ -45,3 +45,19 @@
 .activeNavNum {
   @apply bg-blue-300 text-blue-950 h-8 w-8 rounded-[50%] text-center pt-[0.16rem] font-medium text-[15px] font-[Ubuntu];
 }
+
+.heading {
+  @apply text-blue-950 font-bold text-[1.5rem];
+}
+
+.heading-p {
+  @apply text-gray-500 mt-2;
+}
+
+.form-p {
+  @apply text-blue-950 text-[14px];
+}
+
+.form-input {
+  @apply border w-full pl-5 py-2 rounded-sm border-gray-500;
+}

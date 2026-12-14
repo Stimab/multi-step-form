@@ -7,36 +7,42 @@ export default function PersonalInfo() {
   return (
     <div>
       <div className="heading">Personal Info</div>
-      <p>Please provide your name, email address and phone number</p>
 
-      <form action="">
+      <p className="heading-p">
+        Please provide your name, email address and phone number
+      </p>
+
+      <form action="" className="mt-3 flex flex-col gap-3">
         <span>
-          <p>Name</p>
+          <p className="form-p">Name</p>
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
             type="text"
             placeholder="e.g. Shoga Oluwaseye"
+            className="form-input"
           />
         </span>
 
         <span>
-          <p>Email Address</p>
+          <p className="form-p">Email Address</p>
           <input
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             type="text"
             placeholder="e.g. shogaoluwaseye@gmail.com"
+            className="form-input"
           />
         </span>
 
         <span>
-          <p>Phone Number</p>
+          <p className="form-p">Phone Number</p>
           <input
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             type="text"
             placeholder="e.g. +234 9154 607 329"
+            className="form-input"
           />
         </span>
       </form>
