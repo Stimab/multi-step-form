@@ -3,8 +3,7 @@ import arcadeIcon from "../assets/images/icon-arcade.svg";
 import advancedIcon from "../assets/images/icon-advanced.svg";
 import proIcon from "../assets/images/icon-pro.svg";
 
-export default function SelectPlan() {
-  const [isMonthly, setIsMonthly] = useState(false);
+export default function SelectPlan({ isMonthly, setIsMonthly }) {
   const [plan, setPlan] = useState("");
 
   return (
@@ -16,7 +15,7 @@ export default function SelectPlan() {
 
       <div className="mt-5 flex flex-col gap-3">
         {/* Arcade */}
-        <div className="plan-container ">
+        <div className="plan-container selected-plan">
           <span>
             <img src={arcadeIcon} alt="" />
           </span>
@@ -67,8 +66,35 @@ export default function SelectPlan() {
         </div>
 
         {/* month and year toggle */}
-        <div>
-          <span></span>
+        <div className="mt-3 flex items-center justify-center gap-6 rounded-lg bg-blue-50 py-3">
+          <span
+            className={`text-[14px] font-medium ${
+              isMonthly ? "text-blue-950" : "text-gray-500"
+            }`}
+          >
+            Monthly
+          </span>
+          <button
+            type="button"
+            role="switch"
+            aria-label="Monthly billing"
+            aria-checked={isMonthly}
+            onClick={() => setIsMonthly(!isMonthly)}
+            className="flex h-5 w-10 items-center rounded-full bg-blue-950 px-1"
+          >
+            <span
+              className={`h-3.5 w-3.5 rounded-full bg-white transition-transform ${
+                isMonthly ? "translate-x-0" : "translate-x-5"
+              }`}
+            />
+          </button>
+          <span
+            className={`text-[14px] font-medium ${
+              isMonthly ? "text-gray-500" : "text-blue-950"
+            }`}
+          >
+            Yearly
+          </span>
         </div>
       </div>
     </div>
