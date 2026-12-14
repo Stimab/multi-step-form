@@ -1,10 +1,22 @@
-import { useState } from "react";
+import { useReducer, useState } from "react";
 import arcadeIcon from "../assets/images/icon-arcade.svg";
 import advancedIcon from "../assets/images/icon-advanced.svg";
 import proIcon from "../assets/images/icon-pro.svg";
 
 export default function SelectPlan({ isMonthly, setIsMonthly }) {
-  const [plan, setPlan] = useState("");
+  function reducer(state, action) {
+    if (action.type === "arcade") {
+      return { plan: action.payload };
+    }
+    if (action.type === "advanced") {
+      return { plan: action.payload };
+    }
+    if (action.type === "pro") {
+      return { plan: action.payload };
+    }
+  }
+
+  const [state, dispatch] = useReducer(reducer, { plan: "" });
 
   return (
     <div>
@@ -15,7 +27,10 @@ export default function SelectPlan({ isMonthly, setIsMonthly }) {
 
       <div className="mt-5 flex flex-col gap-3">
         {/* Arcade */}
-        <div className="plan-container selected-plan">
+        <div
+          onClick={() => dispatch({ type: "arcade", payload: "arcade" })}
+          className={`plan-container ${state.plan === "arcade" ? "selected-plan" : "plan-container"}`}
+        >
           <span>
             <img src={arcadeIcon} alt="" />
           </span>
@@ -32,7 +47,10 @@ export default function SelectPlan({ isMonthly, setIsMonthly }) {
         </div>
 
         {/* Advanced */}
-        <div className="plan-container ">
+        <div
+          onClick={() => dispatch({ type: "advanced", payload: "advanced" })}
+          className={`plan-container ${state.plan === "advanced" ? "selected-plan" : "plan-container"}`}
+        >
           <span>
             <img src={advancedIcon} alt="" />
           </span>
@@ -49,7 +67,10 @@ export default function SelectPlan({ isMonthly, setIsMonthly }) {
         </div>
 
         {/* Pro */}
-        <div className="plan-container ">
+        <div
+          onClick={() => dispatch({ type: "pro", payload: "pro" })}
+          className={`plan-container ${state.plan === "pro" ? "selected-plan" : "plan-container"}`}
+        >
           <span>
             <img src={arcadeIcon} alt="" />
           </span>

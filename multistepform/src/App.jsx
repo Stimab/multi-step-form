@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { BrowserRouter } from "react-router-dom";
 import Container from "./components/Container";
 
 function App() {
   return (
-    <div className="bg-blue-50 h-screen w-full font-[Ubuntu]">
-      <Container />
-    </div>
+    <BrowserRouter>
+      <div className="bg-blue-50 h-screen w-full font-[Ubuntu]">
+        <Container />
+      </div>
+    </BrowserRouter>
   );
 }
 

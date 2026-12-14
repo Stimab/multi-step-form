@@ -32,7 +32,7 @@
   /* Neutral */
 
   --color-gray-500: hsl(231, 11%, 63%);
-  --color-purple-200: hsl(229, 24%, 87%);
+  --color-purple-200: #d6d9e6;
   --color-blue-100: hsl(218, 100%, 97%);
   --color-blue-50: hsl(231, 100%, 99%);
   --color-white: hsl(0, 100%, 100%);
@@ -62,6 +62,10 @@
   @apply border w-full pl-5 py-2 rounded-sm border-gray-500 outline-[#2c1970f8];
 }
 
+.form-input-error {
+  @apply border-red-500;
+}
+
 .plan-type {
   @apply text-blue-950 font-medium;
 }
@@ -80,4 +84,8 @@
 
 .yearly-offer {
   @apply flex flex-col;
+}
+
+.selected-plan {
+  @apply border-[#2c1970f8] bg-[#eeedf3f8];
 }
