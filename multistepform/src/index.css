@@ -71,5 +71,13 @@
 }
 
 .plan-container {
-  @apply flex gap-3.5 border border-gray-500 py-4 pl-4 rounded-lg cursor-pointer;
+  @apply flex gap-3.5 border border-gray-500 py-3 pl-4 rounded-lg cursor-pointer;
+}
+
+.month-free {
+  @apply text-blue-950 text-[12px];
+}
+
+.yearly-offer {
+  @apply flex flex-col;
 }
