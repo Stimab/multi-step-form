@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-export default function PersonalInfo() {
+export default function PersonalInfo({ setPage }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -18,14 +18,13 @@ export default function PersonalInfo() {
       : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)
         ? ""
         : "Invalid email address",
-    phone:
-      !trimmedPhone
-        ? "This field is required"
-        : /^\+?[\d\s()-]+$/.test(trimmedPhone) &&
-            phoneDigits.length >= 7 &&
-            phoneDigits.length <= 15
-          ? ""
-          : "Invalid phone number",
+    phone: !trimmedPhone
+      ? "This field is required"
+      : /^\+?[\d\s()-]+$/.test(trimmedPhone) &&
+          phoneDigits.length >= 7 &&
+          phoneDigits.length <= 15
+        ? ""
+        : "Invalid phone number",
   };
 
   function handleSubmit(event) {
@@ -34,6 +33,7 @@ export default function PersonalInfo() {
 
     if (Object.values(errors).every((error) => !error)) {
       navigate("/select-plan");
+      setPage("2");
     }
   }
 
