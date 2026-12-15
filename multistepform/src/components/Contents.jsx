@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import PersonalInfo from "./PersonalInfo";
 import SelectPlan from "./SelectPlan";
+import PickAddOns from "./PickAddOns";
 
 export default function Contents({ isMonthly, setIsMonthly, dispatch }) {
   return (
@@ -12,6 +13,7 @@ export default function Contents({ isMonthly, setIsMonthly, dispatch }) {
           <SelectPlan isMonthly={isMonthly} setIsMonthly={setIsMonthly} />
         }
       />
+      <Route path="/pick-add-ons" element={<PickAddOns />} />
     </Routes>
   );
 }
