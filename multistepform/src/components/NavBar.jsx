@@ -1,7 +1,7 @@
 import NavBackground from "./NavBackground";
 import { useNavigate } from "react-router-dom";
 
-export default function NavBar({ page }) {
+export default function NavBar({ state, dispatch }) {
   const navigate = useNavigate();
   return (
     <nav>
@@ -11,16 +11,29 @@ export default function NavBar({ page }) {
 
       <div className="absolute top-9 left-1/2 -translate-x-1/2 flex gap-4">
         <span
-          onClick={() => navigate("/")}
-          className={`navNum ${page === "1" ? replace("navNum", "active-nav-num") : "navNum"}`}
+          onClick={() => {
+            navigate("/");
+            dispatch({ type: "1", payload: "1" });
+          }}
+          className={state.page === "1" ? "active-nav-num" : "navNum"}
         >
           1
         </span>
-        <span onClick={() => navigate("/select-plan")} className="navNum">
+        <span
+          onClick={() => {
+            navigate("/select-plan");
+            dispatch({ type: "2", payload: "2" });
+          }}
+          className={state.page === "2" ? "active-nav-num" : "navNum"}
+        >
           2
         </span>
-        <span className="navNum">3</span>
-        <span className="navNum">4</span>
+        <span className={state.page === "3" ? "active-nav-num" : "navNum"}>
+          3
+        </span>
+        <span className={state.page === "4" ? "active-nav-num" : "navNum"}>
+          4
+        </span>
       </div>
     </nav>
   );

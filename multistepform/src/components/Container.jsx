@@ -1,21 +1,37 @@
 import Contents from "./Contents";
 import NavBar from "./NavBar";
 import PageNav from "./PageNav";
-import { useState } from "react";
+import { useReducer, useState } from "react";
 
 export default function Container() {
   const [isMonthly, setIsMonthly] = useState(true);
-  const [page, setPage] = useState("1");
+  function reducer(state, action) {
+    if (action.type === "1") {
+      return { page: action.payload };
+    }
+    if (action.type === "2") {
+      return { page: action.payload };
+    }
+    if (action.type === "3") {
+      return { page: action.payload };
+    }
+    if (action.type === "4") {
+      return { page: action.payload };
+    }
+  }
+
+  const [state, dispatch] = useReducer(reducer, { page: "1" });
+
   return (
     <div className="relative h-screen ">
       <div>
-        <NavBar page={page} />
+        <NavBar state={state} dispatch={dispatch} />
       </div>
       <div className="absolute top-24.5 left-1/2 -translate-x-1/2 w-[92%] max-h-[calc(100vh-12.625rem)] overflow-y-auto px-6.5 pt-6 pb-8 rounded-lg bg-white">
         <Contents
           isMonthly={isMonthly}
           setIsMonthly={setIsMonthly}
-          setPage={setPage}
+          dispatch={dispatch}
         />
       </div>
       <div className="absolute bottom-0 bg-white w-full py-6 px-4 flex justify-end">
