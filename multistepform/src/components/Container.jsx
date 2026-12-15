@@ -34,8 +34,8 @@ export default function Container() {
           dispatch={dispatch}
         />
       </div>
-      <div className="absolute bottom-0 bg-white w-full py-6 px-4 flex justify-end">
-        <PageNav />
+      <div className="absolute bottom-0 bg-white w-full py-6 px-4 ">
+        <PageNav state={state} />
       </div>
     </div>
   );

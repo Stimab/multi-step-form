@@ -89,3 +89,7 @@
 .selected-plan {
   @apply border-[#2c1970f8] bg-[#eeedf3f8];
 }
+
+.next-btn {
+  @apply text-white bg-blue-950 py-2.5 px-3.5 rounded-sm cursor-pointer;
+}
