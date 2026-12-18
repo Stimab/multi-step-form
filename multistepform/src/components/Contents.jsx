@@ -13,7 +13,10 @@ export default function Contents({ isMonthly, setIsMonthly, dispatch }) {
           <SelectPlan isMonthly={isMonthly} setIsMonthly={setIsMonthly} />
         }
       />
-      <Route path="/pick-add-ons" element={<PickAddOns />} />
+      <Route
+        path="/pick-add-ons"
+        element={<PickAddOns isMonthly={isMonthly} />}
+      />
     </Routes>
   );
 }

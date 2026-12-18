@@ -31,7 +31,7 @@
 
   /* Neutral */
 
-  --color-gray-500: hsl(231, 11%, 63%);
+  --color-gray-500: #9699ab;
   --color-purple-200: #d6d9e6;
   --color-blue-100: hsl(218, 100%, 97%);
   --color-blue-50: hsl(231, 100%, 99%);
@@ -92,4 +92,16 @@
 
 .next-btn {
   @apply text-white bg-blue-950 py-2.5 px-3.5 rounded-sm cursor-pointer;
+}
+
+.pick-p1 {
+  @apply text-blue-950 font-semibold;
+}
+
+.pick-p2 {
+  @apply text-gray-500 font-medium text-[13px];
+}
+
+.add-on-container {
+  @apply flex justify-between border border-[#9699ab] rounded-lg py-2 px-3 items-center cursor-pointer;
 }
