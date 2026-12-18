@@ -5,6 +5,9 @@ import { useReducer, useState } from "react";
 
 export default function Container() {
   const [isMonthly, setIsMonthly] = useState(true);
+  const [selectedPlan, setSelectedPlan] = useState("");
+  const [selectedAddOns, setSelectedAddOns] = useState([]);
+
   function reducer(state, action) {
     if (action.type === "1") {
       return { page: action.payload };
@@ -31,6 +34,10 @@ export default function Container() {
         <Contents
           isMonthly={isMonthly}
           setIsMonthly={setIsMonthly}
+          selectedPlan={selectedPlan}
+          setSelectedPlan={setSelectedPlan}
+          selectedAddOns={selectedAddOns}
+          setSelectedAddOns={setSelectedAddOns}
           dispatch={dispatch}
         />
       </div>

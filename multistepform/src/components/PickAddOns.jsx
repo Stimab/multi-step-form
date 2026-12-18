@@ -26,10 +26,7 @@ const addOns = [
 ];
 
 export default function PickAddOns({ isMonthly }) {
-  const [selectedAddOns, setSelectedAddOns] = useState([
-    "online-service",
-    "larger-storage",
-  ]);
+  const [selectedAddOns, setSelectedAddOns] = useState([""]);
 
   function toggleAddOn(id) {
     setSelectedAddOns((selected) =>
@@ -42,9 +39,7 @@ export default function PickAddOns({ isMonthly }) {
   return (
     <div>
       <div className="heading">Pick add-ons</div>
-      <p className="heading-p">
-        Add-ons help enhance your gaming experience.
-      </p>
+      <p className="heading-p">Add-ons help enhance your gaming experience.</p>
 
       <div className="mt-5 flex flex-col gap-3">
         {addOns.map((addOn) => {
@@ -64,9 +59,7 @@ export default function PickAddOns({ isMonthly }) {
               <span
                 aria-hidden="true"
                 className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-sm border ${
-                  isSelected
-                    ? "selected-checkbox"
-                    : "border-gray-300 bg-white"
+                  isSelected ? "selected-checkbox" : "border-gray-300 bg-white"
                 }`}
               >
                 {isSelected && <img src={checkMark} alt="" />}

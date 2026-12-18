@@ -26,6 +26,29 @@ export default function PageNav({ state, dispatch }) {
           >
             Go Back
           </span>
+          <button
+            onClick={() => {
+              navigate("/pick-add-ons");
+              dispatch({ type: "3", payload: "3" });
+            }}
+            className="next-btn"
+          >
+            Next Step
+          </button>
+        </div>
+      )}
+
+      {state.page === "3" && (
+        <div className="flex justify-between items-center">
+          <span
+            onClick={() => {
+              navigate("/select-plan");
+              dispatch({ type: "2", payload: "2" });
+            }}
+            className="text-gray-500 cursor-pointer"
+          >
+            Go Back
+          </span>
           <button className="next-btn">Next Step</button>
         </div>
       )}

@@ -1,23 +1,13 @@
-import { useReducer, useState } from "react";
 import arcadeIcon from "../assets/images/icon-arcade.svg";
 import advancedIcon from "../assets/images/icon-advanced.svg";
 import proIcon from "../assets/images/icon-pro.svg";
 
-export default function SelectPlan({ isMonthly, setIsMonthly }) {
-  function reducer(state, action) {
-    if (action.type === "arcade") {
-      return { plan: action.payload };
-    }
-    if (action.type === "advanced") {
-      return { plan: action.payload };
-    }
-    if (action.type === "pro") {
-      return { plan: action.payload };
-    }
-  }
-
-  const [state, dispatch] = useReducer(reducer, { plan: "" });
-
+export default function SelectPlan({
+  isMonthly,
+  setIsMonthly,
+  selectedPlan,
+  setSelectedPlan,
+}) {
   return (
     <div>
       <div className="heading">Select your plan</div>
@@ -28,8 +18,8 @@ export default function SelectPlan({ isMonthly, setIsMonthly }) {
       <div className="mt-5 flex flex-col gap-3">
         {/* Arcade */}
         <div
-          onClick={() => dispatch({ type: "arcade", payload: "arcade" })}
-          className={`plan-container ${state.plan === "arcade" ? "selected-plan" : "plan-container"}`}
+          onClick={() => setSelectedPlan("arcade")}
+          className={`plan-container ${selectedPlan === "arcade" ? "selected-plan" : "plan-container"}`}
         >
           <span>
             <img src={arcadeIcon} alt="" />
@@ -48,8 +38,8 @@ export default function SelectPlan({ isMonthly, setIsMonthly }) {
 
         {/* Advanced */}
         <div
-          onClick={() => dispatch({ type: "advanced", payload: "advanced" })}
-          className={`plan-container ${state.plan === "advanced" ? "selected-plan" : "plan-container"}`}
+          onClick={() => setSelectedPlan("advanced")}
+          className={`plan-container ${selectedPlan === "advanced" ? "selected-plan" : "plan-container"}`}
         >
           <span>
             <img src={advancedIcon} alt="" />
@@ -68,11 +58,11 @@ export default function SelectPlan({ isMonthly, setIsMonthly }) {
 
         {/* Pro */}
         <div
-          onClick={() => dispatch({ type: "pro", payload: "pro" })}
-          className={`plan-container ${state.plan === "pro" ? "selected-plan" : "plan-container"}`}
+          onClick={() => setSelectedPlan("pro")}
+          className={`plan-container ${selectedPlan === "pro" ? "selected-plan" : "plan-container"}`}
         >
           <span>
-            <img src={arcadeIcon} alt="" />
+            <img src={proIcon} alt="" />
           </span>
           <div className="-mt-1">
             <span className="plan-type">Pro</span>

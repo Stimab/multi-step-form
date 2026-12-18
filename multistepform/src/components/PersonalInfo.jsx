@@ -33,8 +33,8 @@ export default function PersonalInfo({ dispatch }) {
 
     if (Object.values(errors).every((error) => !error)) {
       navigate("/select-plan");
+      dispatch({ type: "2", payload: "2" });
     }
-    dispatch({ type: "2", payload: "2" });
   }
 
   return (
