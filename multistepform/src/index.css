@@ -103,7 +103,15 @@
 }
 
 .add-on-container {
-  @apply flex border border-[#9699ab] rounded-lg py-2 px-3 items-center cursor-pointer;
+  @apply flex w-full border border-[#9699ab] rounded-lg py-3 px-3.5 items-center cursor-pointer;
+}
+
+.selected-add-on {
+  @apply border-[#473dff] bg-[#f8f9ff];
+}
+
+.selected-checkbox {
+  @apply border-[#473dff] bg-[#473dff];
 }
 
 .add-price {
