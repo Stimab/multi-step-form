@@ -1,4 +1,3 @@
-import { useState } from "react";
 import checkMark from "../assets/images/icon-checkmark.svg";
 
 const addOns = [
@@ -25,9 +24,11 @@ const addOns = [
   },
 ];
 
-export default function PickAddOns({ isMonthly }) {
-  const [selectedAddOns, setSelectedAddOns] = useState([""]);
-
+export default function PickAddOns({
+  isMonthly,
+  selectedAddOns,
+  setSelectedAddOns,
+}) {
   function toggleAddOn(id) {
     setSelectedAddOns((selected) =>
       selected.includes(id)
