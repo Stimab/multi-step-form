@@ -95,13 +95,17 @@
 }
 
 .pick-p1 {
-  @apply text-blue-950 font-semibold;
+  @apply text-blue-950 font-semibold text-[15px];
 }
 
 .pick-p2 {
-  @apply text-gray-500 font-medium text-[13px];
+  @apply text-gray-500 font-medium text-[12px];
 }
 
 .add-on-container {
-  @apply flex justify-between border border-[#9699ab] rounded-lg py-2 px-3 items-center cursor-pointer;
+  @apply flex border border-[#9699ab] rounded-lg py-2 px-3 items-center cursor-pointer;
+}
+
+.add-price {
+  @apply text-[#381c9bf8] text-[13px];
 }

@@ -28,7 +28,13 @@ export default function NavBar({ state, dispatch }) {
         >
           2
         </span>
-        <span className={state.page === "3" ? "active-nav-num" : "navNum"}>
+        <span
+          onClick={() => {
+            navigate("/pick-add-ons");
+            dispatch({ type: "3", payload: "3" });
+          }}
+          className={state.page === "3" ? "active-nav-num" : "navNum"}
+        >
           3
         </span>
         <span className={state.page === "4" ? "active-nav-num" : "navNum"}>
