@@ -10,6 +10,21 @@ export default function PageNav({ state, dispatch, selectedPlan }) {
     dispatch({ type: "3", payload: "3" });
   }
 
+  function handlePage3() {
+    navigate("/finishing-up");
+    dispatch({ type: "4", payload: "4" });
+  }
+
+  function handlePage4() {
+    navigate("/pick-add-ons");
+    dispatch({ type: "3", payload: "3" });
+  }
+
+  function handleConfirm() {
+    navigate("/thank-you");
+    dispatch({ type: "5", payload: "5" });
+  }
+
   return (
     <div>
       {state.page === "1" && (
@@ -54,7 +69,23 @@ export default function PageNav({ state, dispatch, selectedPlan }) {
           >
             Go Back
           </span>
-          <button className="next-btn">Next Step</button>
+          <button onClick={handlePage3} className="next-btn">
+            Next Step
+          </button>
+        </div>
+      )}
+
+      {state.page === "4" && (
+        <div className="flex justify-between items-center">
+          <span
+            onClick={handlePage4}
+            className="text-gray-500 cursor-pointer"
+          >
+            Go Back
+          </span>
+          <button onClick={handleConfirm} className="next-btn confirm-btn">
+            Confirm
+          </button>
         </div>
       )}
     </div>

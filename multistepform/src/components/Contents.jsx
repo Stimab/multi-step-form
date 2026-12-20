@@ -3,6 +3,7 @@ import PersonalInfo from "./PersonalInfo";
 import SelectPlan from "./SelectPlan";
 import PickAddOns from "./PickAddOns";
 import FinishingUp from "./FinishingUp";
+import ThankYou from "./ThankYou";
 
 export default function Contents({
   isMonthly,
@@ -37,7 +38,18 @@ export default function Contents({
           />
         }
       />
-      <Route path="/finishing-up" element={<FinishingUp />} />
+      <Route
+        path="/finishing-up"
+        element={
+          <FinishingUp
+            isMonthly={isMonthly}
+            selectedPlan={selectedPlan}
+            selectedAddOns={selectedAddOns}
+            dispatch={dispatch}
+          />
+        }
+      />
+      <Route path="/thank-you" element={<ThankYou />} />
     </Routes>
   );
 }

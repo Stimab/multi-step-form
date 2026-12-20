@@ -1,6 +1,4 @@
-import arcadeIcon from "../assets/images/icon-arcade.svg";
-import advancedIcon from "../assets/images/icon-advanced.svg";
-import proIcon from "../assets/images/icon-pro.svg";
+import { plans } from "./formOptions";
 
 export default function SelectPlan({
   isMonthly,
@@ -16,65 +14,25 @@ export default function SelectPlan({
       </p>
 
       <div className="mt-5 flex flex-col gap-3">
-        {/* Arcade */}
-        <div
-          onClick={() => setSelectedPlan("arcade")}
-          className={`plan-container ${selectedPlan === "arcade" ? "selected-plan" : "plan-container"}`}
-        >
-          <span>
-            <img src={arcadeIcon} alt="" />
-          </span>
-          <div className="-mt-1">
-            <span className="plan-type">Arcade</span>
-            {isMonthly && <p className="plan-amount">$9/mo</p>}
-            {!isMonthly && (
-              <div className="yearly-offer">
-                <p className="plan-amount">$90/yr</p>
-                <p className="month-free">2 months free</p>
-              </div>
-            )}
+        {plans.map((plan) => (
+          <div
+            key={plan.id}
+            onClick={() => setSelectedPlan(plan.id)}
+            className={`plan-container ${selectedPlan === plan.id ? "selected-plan" : ""}`}
+          >
+            <span>
+              <img src={plan.icon} alt="" />
+            </span>
+            <div className="-mt-1">
+              <span className="plan-type">{plan.name}</span>
+              <p className="plan-amount">
+                ${isMonthly ? plan.monthlyPrice : plan.yearlyPrice}/
+                {isMonthly ? "mo" : "yr"}
+              </p>
+              {!isMonthly && <p className="month-free">2 months free</p>}
+            </div>
           </div>
-        </div>
-
-        {/* Advanced */}
-        <div
-          onClick={() => setSelectedPlan("advanced")}
-          className={`plan-container ${selectedPlan === "advanced" ? "selected-plan" : "plan-container"}`}
-        >
-          <span>
-            <img src={advancedIcon} alt="" />
-          </span>
-          <div className="-mt-1">
-            <span className="plan-type">Advanced</span>
-            {isMonthly && <p className="plan-amount">$12/mo</p>}
-            {!isMonthly && (
-              <div className="yearly-offer">
-                <p className="plan-amount">$120/yr</p>
-                <p className="month-free">2 months free</p>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Pro */}
-        <div
-          onClick={() => setSelectedPlan("pro")}
-          className={`plan-container ${selectedPlan === "pro" ? "selected-plan" : "plan-container"}`}
-        >
-          <span>
-            <img src={proIcon} alt="" />
-          </span>
-          <div className="-mt-1">
-            <span className="plan-type">Pro</span>
-            {isMonthly && <p className="plan-amount">$15/mo</p>}
-            {!isMonthly && (
-              <div className="yearly-offer">
-                <p className="plan-amount">$150/yr</p>
-                <p className="month-free">2 months free</p>
-              </div>
-            )}
-          </div>
-        </div>
+        ))}
 
         {/* month and year toggle */}
         <div className="mt-3 flex items-center justify-center gap-6 rounded-lg bg-blue-50 py-3">

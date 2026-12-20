@@ -21,6 +21,9 @@ export default function Container() {
     if (action.type === "4") {
       return { page: action.payload };
     }
+    if (action.type === "5") {
+      return { page: action.payload };
+    }
   }
 
   const [state, dispatch] = useReducer(reducer, { page: "1" });

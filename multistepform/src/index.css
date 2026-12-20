@@ -94,6 +94,10 @@
   @apply text-white bg-blue-950 py-2.5 px-3.5 rounded-sm cursor-pointer;
 }
 
+.confirm-btn {
+  @apply bg-[#473dff] hover:bg-[#928cff];
+}
+
 .pick-p1 {
   @apply text-blue-950 font-semibold text-[15px];
 }
