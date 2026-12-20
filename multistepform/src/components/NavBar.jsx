@@ -37,7 +37,13 @@ export default function NavBar({ state, dispatch }) {
         >
           3
         </span>
-        <span className={state.page === "4" ? "active-nav-num" : "navNum"}>
+        <span
+          onClick={() => {
+            navigate("/finishing-up");
+            dispatch({ type: "4", payload: "4" });
+          }}
+          className={state.page === "4" ? "active-nav-num" : "navNum"}
+        >
           4
         </span>
       </div>
