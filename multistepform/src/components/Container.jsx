@@ -42,7 +42,11 @@ export default function Container() {
         />
       </div>
       <div className="absolute bottom-0 bg-white w-full py-6 px-4 ">
-        <PageNav state={state} dispatch={dispatch} />
+        <PageNav
+          state={state}
+          dispatch={dispatch}
+          selectedPlan={selectedPlan}
+        />
       </div>
     </div>
   );

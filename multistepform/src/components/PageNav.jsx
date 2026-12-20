@@ -1,7 +1,14 @@
 import { useNavigate } from "react-router-dom";
 
-export default function PageNav({ state, dispatch }) {
+export default function PageNav({ state, dispatch, selectedPlan }) {
   const navigate = useNavigate();
+
+  function handlePage2() {
+    if (!selectedPlan) return;
+
+    navigate("/pick-add-ons");
+    dispatch({ type: "3", payload: "3" });
+  }
 
   return (
     <div>
@@ -27,11 +34,9 @@ export default function PageNav({ state, dispatch }) {
             Go Back
           </span>
           <button
-            onClick={() => {
-              navigate("/pick-add-ons");
-              dispatch({ type: "3", payload: "3" });
-            }}
+            onClick={handlePage2}
             className="next-btn"
+            disabled={!selectedPlan}
           >
             Next Step
           </button>
