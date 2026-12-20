@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import PersonalInfo from "./PersonalInfo";
 import SelectPlan from "./SelectPlan";
 import PickAddOns from "./PickAddOns";
+import FinishingUp from "./FinishingUp";
 
 export default function Contents({
   isMonthly,
@@ -36,6 +37,7 @@ export default function Contents({
           />
         }
       />
+      <Route path="/finishing-up" element={<FinishingUp />} />
     </Routes>
   );
 }
