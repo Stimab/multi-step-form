@@ -4,10 +4,10 @@ import sideBarDesktop from "../assets/images/bg-sidebar-desktop.svg";
 export default function NavBackground() {
   return (
     <div>
-      <span className="hidden lg:block w-auto">
+      <span className="hidden md:block w-auto">
         <img src={sideBarDesktop} alt="Side Bar desktop image" />
       </span>
-      <span className="lg:hidden ">
+      <span className="md:hidden ">
         <img
           src={sideBarMobile}
           alt="Side bar mobile image"

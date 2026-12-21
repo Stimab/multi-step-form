@@ -123,9 +123,9 @@
 }
 
 .nav-p1 {
-  @apply text-[#d4d4d4] text-[13px];
+  @apply text-[#d4d4d4] text-[12px];
 }
 
 .nav-p2 {
-  @apply text-white text-[15px] font-medium tracking-wide;
+  @apply text-white text-[14px] font-medium tracking-wide;
 }
