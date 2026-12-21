@@ -49,7 +49,7 @@ export default function PersonalInfo({ dispatch }) {
         id="personal-info-form"
         noValidate
         onSubmit={handleSubmit}
-        className="mt-3 flex flex-col gap-3"
+        className="mt-3 flex flex-col gap-3 md:mt-8 md:gap-6.5"
       >
         <div>
           <div className="flex items-center justify-between">

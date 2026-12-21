@@ -47,15 +47,15 @@
 }
 
 .heading {
-  @apply text-blue-950 font-bold text-[1.5rem];
+  @apply text-blue-950 font-bold text-[1.5rem] md:text-[2rem];
 }
 
 .heading-p {
-  @apply text-gray-500 mt-2;
+  @apply text-gray-500 mt-2 md:mt-1;
 }
 
 .form-p {
-  @apply text-blue-950 text-[14px];
+  @apply text-blue-950 text-[14px] md:text-[15px] mb-1;
 }
 
 .form-input {
