@@ -59,7 +59,7 @@
 }
 
 .form-input {
-  @apply border w-full pl-5 py-2 rounded-sm border-gray-500 outline-[#2c1970f8];
+  @apply border w-full pl-5 py-2 md:py-2.5 rounded-sm md:rounded-lg  border-gray-500 outline-[#2c1970f8];
 }
 
 .form-input-error {
@@ -91,7 +91,7 @@
 }
 
 .next-btn {
-  @apply text-white bg-blue-950 py-2.5 px-3.5 rounded-sm cursor-pointer;
+  @apply text-white bg-blue-950 py-2.5 px-3.5 md:px-5.5 md:py-3 rounded-sm  md:rounded-lg cursor-pointer;
 }
 
 .confirm-btn {
