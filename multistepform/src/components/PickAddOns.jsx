@@ -19,7 +19,7 @@ export default function PickAddOns({
       <div className="heading">Pick add-ons</div>
       <p className="heading-p">Add-ons help enhance your gaming experience.</p>
 
-      <div className="mt-5 flex flex-col gap-3">
+      <div className="mt-5 flex flex-col gap-3 md:gap-4.5 md:mt-8">
         {addOns.map((addOn) => {
           const isSelected = selectedAddOns.includes(addOn.id);
           const price = isMonthly ? addOn.monthlyPrice : addOn.yearlyPrice;
@@ -42,7 +42,7 @@ export default function PickAddOns({
               >
                 {isSelected && <img src={checkMark} alt="" />}
               </span>
-              <span className="ml-3 min-w-0 flex-1">
+              <span className="ml-3 md:ml-5 min-w-0 flex-1">
                 <span className="pick-p1 block">{addOn.name}</span>
                 <span className="pick-p2 block">{addOn.description}</span>
               </span>
