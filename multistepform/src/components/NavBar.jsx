@@ -4,30 +4,43 @@ import { useNavigate } from "react-router-dom";
 export default function NavBar({ state, dispatch }) {
   const navigate = useNavigate();
   return (
-    <nav>
-      <div className="relative">
+    <nav className="relative">
+      <div>
         <NavBackground />
       </div>
 
-      <div className="absolute top-9 left-1/2 -translate-x-1/2 flex gap-4">
-        <span
-          onClick={() => {
-            navigate("/");
-            dispatch({ type: "1", payload: "1" });
-          }}
-          className={state.page === "1" ? "active-nav-num" : "navNum"}
-        >
-          1
-        </span>
-        <span
-          onClick={() => {
-            navigate("/select-plan");
-            dispatch({ type: "2", payload: "2" });
-          }}
-          className={state.page === "2" ? "active-nav-num" : "navNum"}
-        >
-          2
-        </span>
+      <div className="absolute top-9 md:top-10 left-1/2 md:left-1/2 -translate-x-1/2 md:-translate-x-3/4 flex md:flex-col gap-4 ">
+        <div className="flex gap-3">
+          <span
+            onClick={() => {
+              navigate("/");
+              dispatch({ type: "1", payload: "1" });
+            }}
+            className={state.page === "1" ? "active-nav-num" : "navNum"}
+          >
+            1
+          </span>
+          <span className="hidden md:block -mt-0.5">
+            <p className="nav-p1">STEP 1</p>
+            <p className="nav-p2">YOUR INFO</p>
+          </span>
+        </div>
+
+        <div className="flex gap-3">
+          <span
+            onClick={() => {
+              navigate("/select-plan");
+              dispatch({ type: "2", payload: "2" });
+            }}
+            className={state.page === "2" ? "active-nav-num" : "navNum"}
+          >
+            2
+          </span>
+          <span className="hidden md:block -mt-0.5">
+            <p className="nav-p1">STEP 2</p>
+            <p className="nav-p2">SELELCT PLAN</p>
+          </span>
+        </div>
         <span
           onClick={() => {
             navigate("/pick-add-ons");

@@ -121,3 +121,11 @@
 .add-price {
   @apply text-[#381c9bf8] text-[13px];
 }
+
+.nav-p1 {
+  @apply text-[#d4d4d4] text-[13px];
+}
+
+.nav-p2 {
+  @apply text-white text-[15px] font-medium tracking-wide;
+}
